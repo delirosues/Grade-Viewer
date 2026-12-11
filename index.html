@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNHS | Grade Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="school-brand">
+        <img src="images/school-logo.png" alt="School Logo"
+             onerror="this.style.display='none'">
+        <div>
+            <h2>DARAGA NATIONAL HIGH SCHOOL</h2>
+            <p>TVL - Computer Systems Servicing</p>
+        </div>
+    </div>
+    <span class="portal-label">GRADE PORTAL</span>
+</header>
+
+<main>
+   <!-- LOGIN -->
+<section id="loginPage" class="login-section">
+    <div class="login-card">
+        <div class="login-icon">
+            <img src="images/school-logo.png" alt="Daraga National High School Logo">
+        </div>
+            <h1>Welcome!</h1>
+            <p class="muted">Sign in to access your grades.</p>
+
+            <form id="loginForm">
+                <label for="username">Username</label>
+                <input id="username" type="text"
+                       placeholder="Enter your username" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password"
+                       placeholder="Enter your password" required>
+
+                <button type="submit" class="primary-btn">
+                    Log In
+                </button>
+            </form>
+
+            <p id="loginError" class="error"></p>
+            <p class="login-footer">
+                Daraga National High School<br>
+                Student Grade Portal
+            </p>
+        </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="adminPage" class="dashboard hidden">
+
+        <div class="welcome-row">
+            <div>
+                <p class="eyebrow">ADMINISTRATOR</p>
+                <h1>Admin Dashboard</h1>
+                <p class="muted"></p>
+            </div>
+            <button class="logout-btn" onclick="logout()">Log Out</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span>Total Students</span>
+                <h2 id="totalStudents">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Subject Count</span>
+                <h2>5</h2>
+            </div>
+            <div class="stat-card">
+                <span>Grading Period</span>
+                <h2>2nd Term</h2>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Register Student</h2>
+            <p class="muted">Create an individual student account.</p>
+
+            <form id="studentForm" class="form-grid">
+                <div>
+                    <label>Student Full Name</label>
+                    <input id="studentName" required placeholder="Full name">
+                </div>
+                <div>
+                    <label>LRN</label>
+                    <input id="studentLRN" required
+                           maxlength="12" placeholder="12-digit LRN">
+                </div>
+                <div>
+                    <label>Username</label>
+                    <input id="studentUsername" required placeholder="Username">
+                </div>
+                <div>
+                    <label>Password</label>
+                    <input id="studentPassword" required
+                           placeholder="Assign password">
+                </div>
+                <div class="full-width">
+                    <label>Section</label>
+                    <input id="studentSection" required placeholder="Section">
+                </div>
+                <div class="full-width">
+                    <button class="primary-btn" type="submit">
+                        + Register Student
+                    </button>
+                </div>
+            </form>
+            <p id="studentMessage" class="message"></p>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Student Records</h2>
+                    <p class="muted">Manage the students and their grades.</p>
+                </div>
+                <div class="action-group">
+                    <button class="secondary-btn" onclick="exportCSV()">
+                        Export CSV
+                    </button>
+                    <label class="secondary-btn upload-btn">
+                        Import CSV
+                        <input type="file" id="csvFile"
+                               accept=".csv" hidden>
+                    </label>
+                </div>
+            </div>
+
+            <input id="searchStudent" class="search-input"
+                   placeholder="Search student name or LRN...">
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>LRN</th>
+                            <th>Username</th>
+                            <th>Section</th>
+                            <th>Average</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Grade Encoder</h2>
+            <p class="muted"></p>
+
+            <label>Select Student</label>
+            <select id="gradeStudent">
+                <option value="">Choose a student</option>
+            </select>
+
+            <div id="gradeEditor" class="hidden">
+                <div id="gradeFields" class="form-grid"></div>
+                <button class="primary-btn" onclick="saveGrades()">
+                    Save Grades
+                </button>
+                <p id="gradeMessage" class="message"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STUDENT DASHBOARD -->
+    <section id="studentPage" class="dashboard hidden">
+
+        <div class="welcome-row">
+            <div>
+                <p class="eyebrow">STUDENT PORTAL</p>
+                <h1>Academic Grades</h1>
+                <p class="muted"></p>
+            </div>
+            <button class="logout-btn" onclick="logout()">Log Out</button>
+        </div>
+
+        <div class="student-info">
+            <div>
+                <span>STUDENT NAME</span>
+                <h2 id="viewName">-</h2>
+            </div>
+            <div>
+                <span>LRN</span>
+                <h3 id="viewLRN">-</h3>
+            </div>
+            <div>
+                <span>SECTION</span>
+                <h3 id="viewSection">-</h3>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">ACADEMIC PERFORMANCE</p>
+                    <h2>2nd Term Grades</h2>
+                </div>
+                <span class="term-badge">SECOND TERM</span>
+            </div>
+
+            <div class="table-container">
+                <table class="grades-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Grade</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentGrades"></tbody>
+                </table>
+            </div>
+
+            <div class="average-card">
+                <div>
+                    <span>GENERAL AVERAGE</span>
+                    <h2 id="generalAverage">N/A</h2>
+                </div>
+                <p id="averageRemarks">Awaiting grades</p>
+            </div>
+        </div>
+
+        <p class="disclaimer">
+            This portal displays your encoded 2nd Term academic records.
+            Please contact your administrator if you notice any discrepancy.
+        </p>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Daraga National High School | TVL-CSS</p>
+    <p>Grade Portal</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
